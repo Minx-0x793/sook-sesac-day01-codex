@@ -17,24 +17,21 @@ from pathlib import Path
 
 # 기준 값: 가이드 문서가 설치하는 버전
 PYTHON_VERSION = (3, 12)  # 가이드 "uv와 파이썬 3.12 설치"의 04절에서 설치하는 버전
-NODE_MIN = 22  # 이 버전 이상이면 통과
-NODE_RECOMMENDED = 26  # 가이드 "Node.js 26 LTS 설치"에서 설치하는 버전. 22 이상이면서 이 버전이 아니면 통과와 함께 권장을 알림
+NODE_MIN = 26  # 주 번호가 이 값 이상이면 통과, 가이드 "Node.js 26 LTS 설치"의 설치 버전
 
 # "다시"가 나왔을 때 돌아갈 가이드 문서(제목과 절)
-DOC_HUB = '"1일차 개발 환경 세팅"'
+DOC_MATERIALS = '"1일차 실습 자료"'
 DOC_UV = '"uv와 파이썬 3.12 설치"'
 DOC_NODE = '"Node.js 26 LTS 설치"'
 DOC_GIT = '"Git 설치와 처음 설정"'
 DOC_CODEX = '"Codex 확장 설치와 로그인"'
 DOC_GITHUB = '"Git과 GitHub 첫 연습"'
-DOC_KERNEL = DOC_HUB + "의 8단계 ③"
+DOC_KERNEL = DOC_MATERIALS + "의 04절 ③"
 
 # 가이드 문서의 예시 값: 바꾸지 않고 그대로 붙여 넣었는지 알아보는 데 씁니다.
-EXAMPLE_NAMES = ("Hong Gildong", "내 이름", "사용자이름")
-EXAMPLE_EMAILS = ("you@example.com", "sesac@example.com", "숫자+사용자이름@users.noreply.github.com")
-# commit 에 쓸 이메일: GitHub 가 만들어 주는 noreply 주소(공개 저장소에 실제 이메일이 보이지 않게)
-NOREPLY_DOMAIN = "@users.noreply.github.com"
-URL_PLACEHOLDERS = ("사용자이름", "내아이디", "저장소이름")
+EXAMPLE_NAMES = ("사용자이름", "홍길동", "sesac-student")
+EXAMPLE_EMAILS = ("you@example.com", "sesac@example.com")
+URL_PLACEHOLDERS = ("사용자이름", "내아이디", "저장소이름", "sesac-student")  # sesac-student 는 설치 가이드 그림 속 예시 사용자 이름
 
 # E 묶음의 Codex 칸에 적을 수 있는 답
 YES = ("예", "네", "응", "했음", "했습니다", "완료", "o", "y", "yes")
@@ -136,11 +133,9 @@ def _tool_rows():
                 rows.append(_row(name, version, AGAIN, "버전을 읽지 못했습니다. 터미널에서 %s을 따라 해 봅니다." % check))
             elif major < NODE_MIN:
                 rows.append(_row(name, version, AGAIN,
-                                 "v%d 이상이어야 합니다. %s대로 %d LTS 를 설치하고 VS Code 를 다시 엽니다. 그래도 같으면 현장조교에게 알립니다."
-                                 % (NODE_MIN, install, NODE_RECOMMENDED)))
-            elif major != NODE_RECOMMENDED:
-                rows.append(_row(name, version, PASS,
-                                 "%d LTS 를 권장하지만 이 버전 그대로 진행해도 됩니다." % NODE_RECOMMENDED))
+                                 "v26 으로 시작해야 통과입니다. %s대로 26 을 설치하고 VS Code 를 완전히 닫았다가 다시 연 뒤 이 셀을 실행합니다. "
+                                 "설치한 뒤에도 옛 버전이 나오면 같은 문서의 05절(자주 막히는 곳) 마지막 줄을 봅니다."
+                                 % install))
             else:
                 rows.append(_row(name, version, PASS))
     return rows
@@ -153,11 +148,8 @@ def _git_config_rows():
         return [_row("git 사용자 이름", "확인 못 함", AGAIN, todo),
                 _row("git 이메일", "확인 못 함", AGAIN, todo)]
 
-    set_name = ("%s의 5단계대로 GitHub 사용자 이름을 넣어 %s의 06절 ①을 한 뒤 이 셀을 다시 실행합니다."
-                % (DOC_HUB, DOC_GIT))
-    set_email = ('%s의 5단계대로 GitHub Settings 의 Emails 에서 "Keep my email addresses private" 를 켜고, '
-                 "거기 나오는 noreply 주소(%s 으로 끝남)를 넣어 %s의 06절 ②를 한 뒤 이 셀을 다시 실행합니다."
-                 % (DOC_HUB, NOREPLY_DOMAIN, DOC_GIT))
+    set_name = "%s의 06절 ①대로 GitHub 사용자 이름을 넣은 뒤 이 셀을 다시 실행합니다." % DOC_GIT
+    set_email = "%s의 06절 ②대로 GitHub 에 가입한 이메일을 넣은 뒤 이 셀을 다시 실행합니다." % DOC_GIT
     rows = []
     name = _git_value("user.name")
     if not name:
@@ -174,11 +166,8 @@ def _git_config_rows():
         rows.append(_row("git 이메일", _mask_email(email), AGAIN, "문서의 예시가 그대로 들어갔습니다. " + set_email, "설정됨"))
     elif not re.match(r"^[^@\s]+@[^@\s]+$", email):
         rows.append(_row("git 이메일", "이메일 모양이 아님", AGAIN, "@ 가 들어간 이메일이 아닙니다. " + set_email, "설정됨"))
-    elif email.lower().endswith(NOREPLY_DOMAIN):
-        rows.append(_row("git 이메일", _mask_email(email), PASS, "", "설정됨"))
     else:
-        rows.append(_row("git 이메일", _mask_email(email), AGAIN,
-                         "이 주소로 commit 하면 공개 저장소에 이메일이 그대로 보입니다. " + set_email, "noreply 아님"))
+        rows.append(_row("git 이메일", _mask_email(email), PASS, "", "설정됨"))
     return rows
 
 
@@ -320,7 +309,7 @@ def _version(text):
 
 
 def _major(version):
-    """"v22.23.1" 같은 버전 글에서 앞의 큰 번호(22)를 읽습니다. 읽지 못하면 None 을 돌려줍니다."""
+    """"v26.13.1" 같은 버전 글에서 앞의 큰 번호(26)를 읽습니다. 읽지 못하면 None 을 돌려줍니다."""
     found = re.match(r"v?(\d+)\.", version)
     return int(found.group(1)) if found else None
 
