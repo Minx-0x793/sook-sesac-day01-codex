@@ -221,10 +221,10 @@ def _row(item, value, status, todo="", submit=None):
 
 def _closing(rows):
     statuses = [row["status"] for row in rows]
-    if NOT_YET in statuses:
-        return "아직 실행하지 않은 셀이 있습니다. E 묶음의 적기 셀 두 개를 먼저 실행한 뒤 이 셀을 다시 실행합니다."
     if AGAIN in statuses:
         return "다시가 나온 줄은 할 일을 따라 한 뒤 이 셀을 다시 실행합니다."
+    if NOT_YET in statuses:
+        return "아직 실행하지 않은 셀이 있습니다. E 묶음의 적기 셀 두 개를 먼저 실행한 뒤 이 셀을 다시 실행합니다."
     return "모두 통과입니다."
 
 
