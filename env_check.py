@@ -16,18 +16,18 @@ import sys
 from pathlib import Path
 
 # 기준 값: 가이드 문서가 설치하는 버전
-PYTHON_VERSION = (3, 12)  # 가이드 "uv를 사용한 Python 패키지 관리"의 2절에서 설치하는 버전
+PYTHON_VERSION = (3, 12)  # 가이드 "uv와 파이썬 3.12 설치"의 04절에서 설치하는 버전
 NODE_MIN = 22  # 이 버전 이상이면 통과
 NODE_RECOMMENDED = 26  # 가이드 "Node.js 26 LTS 설치"에서 설치하는 버전. 22 이상이면서 이 버전이 아니면 통과와 함께 권장을 알림
 
 # "다시"가 나왔을 때 돌아갈 가이드 문서(제목과 절)
 DOC_HUB = '"1일차 개발 환경 세팅"'
-DOC_UV = '"uv를 사용한 Python 패키지 관리"'
+DOC_UV = '"uv와 파이썬 3.12 설치"'
 DOC_NODE = '"Node.js 26 LTS 설치"'
-DOC_GIT = '"Git 설치 및 설정"'
+DOC_GIT = '"Git 설치와 처음 설정"'
 DOC_CODEX = '"Codex 확장 설치와 로그인"'
 DOC_GITHUB = '"Git과 GitHub 첫 연습"'
-DOC_KERNEL = DOC_UV + '의 6절 안 "Jupyter Notebook에서 사용"'
+DOC_KERNEL = DOC_HUB + "의 8단계 ③"
 
 # 가이드 문서의 예시 값: 바꾸지 않고 그대로 붙여 넣었는지 알아보는 데 씁니다.
 EXAMPLE_NAMES = ("Hong Gildong", "내 이름", "사용자이름")
@@ -93,7 +93,7 @@ def _python_rows():
         rows = [_row("파이썬 버전", version, PASS)]
     else:
         rows = [_row("파이썬 버전", version, AGAIN,
-                     "먼저 커널이 이 폴더의 .venv 인지 봅니다. 방법은 %s에 있습니다. .venv 인데도 3.12 가 아니면 %s의 2절대로 3.12 를 설치합니다."
+                     "먼저 커널이 이 폴더의 .venv 인지 봅니다. 방법은 %s에 있습니다. .venv 인데도 3.12 가 아니면 %s의 04절대로 3.12 를 설치합니다."
                      % (DOC_KERNEL, DOC_UV))]
     venv = THIS_FOLDER / ".venv"
     using_venv = sys.prefix != sys.base_prefix and Path(sys.prefix).resolve() == venv.resolve()
@@ -112,8 +112,8 @@ def _python_rows():
 
 def _tool_rows():
     rows = []
-    tools = (("uv", ["uv", "--version"], DOC_UV + "의 1절", DOC_UV + '의 1절 안 "설치 확인"'),
-             ("git", ["git", "--version"], DOC_GIT + "의 03절 방법 A(Windows)나 02절에서 뜨는 명령줄 도구 설치 창(Mac)", DOC_GIT + "의 05절(설치 확인)"),
+    tools = (("uv", ["uv", "--version"], DOC_UV + "의 03절", DOC_UV + "의 05절(설치 확인)"),
+             ("git", ["git", "--version"], DOC_GIT + "의 03절(Windows)이나 02절 ②에서 뜨는 설치 창(Mac)", DOC_GIT + "의 05절(설치 확인)"),
              ("Node.js", ["node", "--version"], DOC_NODE + "의 03절", DOC_NODE + "의 04절(설치 확인)"))
     for name, command, install, check in tools:
         result = _run(command)
@@ -156,7 +156,7 @@ def _git_config_rows():
     set_name = ("%s의 5단계대로 GitHub 사용자 이름을 넣어 %s의 06절 ①을 한 뒤 이 셀을 다시 실행합니다."
                 % (DOC_HUB, DOC_GIT))
     set_email = ('%s의 5단계대로 GitHub Settings 의 Emails 에서 "Keep my email addresses private" 를 켜고, '
-                 "거기 나오는 noreply 주소(%s 으로 끝남)를 넣어 %s의 06절 ①을 한 뒤 이 셀을 다시 실행합니다."
+                 "거기 나오는 noreply 주소(%s 으로 끝남)를 넣어 %s의 06절 ②를 한 뒤 이 셀을 다시 실행합니다."
                  % (DOC_HUB, NOREPLY_DOMAIN, DOC_GIT))
     rows = []
     name = _git_value("user.name")
