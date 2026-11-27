@@ -1,0 +1,9 @@
+[project]
+name = "sesac-day01-sample"
+version = "0.1.0"
+description = "숙명여대 SeSAC AI 과정 1일차 샘플 코드 저장소"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "ipykernel>=6.29",
+]
