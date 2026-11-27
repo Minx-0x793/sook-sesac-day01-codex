@@ -1,6 +1,6 @@
-"""1일차 환경 확인 노트북(day01_01_env_check.ipynb)의 확인 셀이 부르는 검사 코드입니다.
+"""1일차 환경 확인 노트북(day01_01_env_check.ipynb)의 확인 셀이 호출하는 검사 코드입니다.
 
-배우는 코드가 아니므로 읽거나 고치지 않아도 됩니다. 노트북의 셀은 이 파일의 함수를 한 줄로 부릅니다.
+배우는 코드가 아니므로 읽거나 고치지 않아도 됩니다. 노트북의 셀은 이 파일의 함수를 한 줄로 호출합니다.
 - Windows 와 Mac 에서 같은 방식으로 동작하고, 인터넷 연결 없이 동작합니다.
 - 3.12 가 아닌 파이썬으로 실행돼도 한글 안내가 나오도록 오래된 파이썬에서도 되는 문법만 씁니다.
 - 컴퓨터의 폴더 경로, 컴퓨터 이름, 이메일 전체는 출력하지 않습니다(개인정보).
@@ -15,20 +15,20 @@ import subprocess
 import sys
 from pathlib import Path
 
-# 기준 값: 가이드 문서가 설치하는 버전
+# 기준 값: 설치 문서가 설치하는 버전
 PYTHON_VERSION = (3, 12)  # 가이드 "uv와 파이썬 3.12 설치"의 04절에서 설치하는 버전
 NODE_MIN = 26  # 주 번호가 이 값 이상이면 통과, 가이드 "Node.js 26 LTS 설치"의 설치 버전
 
-# "다시"가 나왔을 때 돌아갈 가이드 문서(제목과 절)
-DOC_MATERIALS = '"1일차 실습 자료"'
-DOC_UV = '"uv와 파이썬 3.12 설치"'
-DOC_NODE = '"Node.js 26 LTS 설치"'
-DOC_GIT = '"Git 설치와 처음 설정"'
-DOC_CODEX = '"Codex 확장 설치와 로그인"'
-DOC_GITHUB = '"Git과 GitHub 첫 연습"'
+# "다시"가 나왔을 때 돌아갈 문서(제목과 절)
+DOC_MATERIALS = '문서 "1일차 실습 자료"'
+DOC_UV = '문서 "uv와 파이썬 3.12 설치"'
+DOC_NODE = '문서 "Node.js 26 LTS 설치"'
+DOC_GIT = '문서 "Git 설치와 처음 설정"'
+DOC_CODEX = '문서 "Codex 확장 설치와 로그인"'
+DOC_GITHUB = '문서 "Git과 GitHub 첫 연습"'
 DOC_KERNEL = DOC_MATERIALS + "의 04절 ③"
 
-# 가이드 문서의 예시 값: 바꾸지 않고 그대로 붙여 넣었는지 알아보는 데 씁니다.
+# 문서의 예시 값: 바꾸지 않고 그대로 붙여 넣었는지 알아보는 데 씁니다.
 EXAMPLE_NAMES = ("사용자이름", "홍길동", "sesac-student")
 EXAMPLE_EMAILS = ("you@example.com", "sesac@example.com")
 URL_PLACEHOLDERS = ("사용자이름", "내아이디", "저장소이름", "sesac-student")  # sesac-student 는 설치 가이드 그림 속 예시 사용자 이름
@@ -45,7 +45,7 @@ THIS_FOLDER = Path(__file__).resolve().parent
 GITHUB_REPO = re.compile(r"^https://github\.com/[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?/[A-Za-z0-9._-]+$")
 
 
-# ---------------------------------------------------------------- 노트북 셀이 부르는 함수
+# ---------------------------------------------------------------- 노트북 셀이 호출하는 함수
 
 
 def check_python():
@@ -110,7 +110,7 @@ def _python_rows():
 def _tool_rows():
     rows = []
     tools = (("uv", ["uv", "--version"], DOC_UV + "의 03절", DOC_UV + "의 05절(설치 확인)"),
-             ("git", ["git", "--version"], DOC_GIT + "의 03절(Windows)이나 02절 ②에서 뜨는 설치 창(Mac)", DOC_GIT + "의 05절(설치 확인)"),
+             ("git", ["git", "--version"], DOC_GIT + "의 03절(Windows)이나 04절(Mac)", DOC_GIT + "의 05절(설치 확인)"),
              ("Node.js", ["node", "--version"], DOC_NODE + "의 03절", DOC_NODE + "의 04절(설치 확인)"))
     for name, command, install, check in tools:
         result = _run(command)
@@ -184,7 +184,7 @@ def _answer_rows(names):
             rows.append(_row("Codex 로그인", "예", PASS))
         elif answer.lower() in NO:
             rows.append(_row("Codex 로그인", "아니요", AGAIN,
-                             "%s의 순서대로 로그인하고 첫 요청을 보낸 뒤, 칸을 예로 바꿔 그 적기 셀부터 다시 실행합니다." % DOC_CODEX))
+                             "%s의 순서대로 로그인하고 첫 요청에 답을 받은 뒤, 칸을 예로 바꿔 그 적기 셀부터 다시 실행합니다." % DOC_CODEX))
         else:
             rows.append(_row("Codex 로그인", answer[:30], AGAIN, "예 또는 아니요 가운데 하나로 적습니다."))
 
@@ -192,7 +192,7 @@ def _answer_rows(names):
         rows.append(_row("GitHub 저장소 주소", "적지 않음", NOT_YET, "E 묶음의 두 번째 적기 셀을 먼저 실행합니다."))
     else:
         url = _clean_url(_one_line(names["my_repo_url"]))
-        shape = "https://github.com/내아이디/저장소이름"
+        shape = "https://github.com/사용자이름/저장소이름"
         if url == "":
             rows.append(_row("GitHub 저장소 주소", "비어 있음", AGAIN,
                              "%s의 05절에서 만든 내 저장소의 주소를 따옴표 사이에 붙여 넣고 그 적기 셀을 다시 실행합니다." % DOC_GITHUB))
@@ -224,7 +224,7 @@ def _closing(rows):
     if NOT_YET in statuses:
         return "아직 실행하지 않은 셀이 있습니다. E 묶음의 적기 셀 두 개를 먼저 실행한 뒤 이 셀을 다시 실행합니다."
     if AGAIN in statuses:
-        return "다시가 나온 줄은 '할 일'을 따라 한 뒤 이 셀을 다시 실행합니다."
+        return "다시가 나온 줄은 할 일을 따라 한 뒤 이 셀을 다시 실행합니다."
     return "모두 통과입니다."
 
 
@@ -272,8 +272,7 @@ def _guard(job):
     try:
         job()
     except Exception as error:
-        print("확인하는 중에 예상하지 못한 문제가 생겼습니다. 이 화면을 현장조교에게 보여 줍니다.")
-        print("(문제 종류: %s)" % type(error).__name__)
+        print("다시: 확인하는 중에 예상하지 못한 문제가 생겼습니다(문제 종류: %s). 이 화면을 현장조교에게 보여 줍니다." % type(error).__name__)
 
 
 # ---------------------------------------------------------------- 작은 도움 함수
@@ -348,7 +347,7 @@ def _md(text):
 
 
 def _caller_names():
-    """이 함수를 부른 노트북 셀의 변수들(E 묶음에 적은 값)을 읽습니다."""
+    """이 함수를 호출한 노트북 셀의 변수들(E 묶음에 적은 값)을 읽습니다."""
     try:
         return dict(inspect.currentframe().f_back.f_back.f_globals)
     except Exception:
