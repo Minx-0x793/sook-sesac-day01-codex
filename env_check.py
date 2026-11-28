@@ -20,13 +20,12 @@ PYTHON_VERSION = (3, 12)  # 가이드 "uv와 파이썬 3.12 설치"의 04절에�
 NODE_MIN = 26  # 주 번호가 이 값 이상이면 통과, 가이드 "Node.js 26 LTS 설치"의 설치 버전
 
 # "다시"가 나왔을 때 돌아갈 문서(제목과 절)
-DOC_MATERIALS = '문서 "1일차 실습 자료"'
 DOC_UV = '문서 "uv와 파이썬 3.12 설치"'
 DOC_NODE = '문서 "Node.js 26 LTS 설치"'
 DOC_GIT = '문서 "Git 설치와 처음 설정"'
 DOC_CODEX = '문서 "Codex 확장 설치와 로그인"'
 DOC_GITHUB = '문서 "Git과 GitHub 첫 연습"'
-DOC_KERNEL = DOC_MATERIALS + "의 04절 ③"
+DOC_KERNEL = '이 노트북 맨 위의 "시작 전"'
 
 # 문서의 예시 값: 바꾸지 않고 그대로 붙여 넣었는지 알아보는 데 씁니다.
 EXAMPLE_NAMES = ("사용자이름", "홍길동", "sesac-student")
@@ -102,7 +101,7 @@ def _python_rows():
                          % DOC_KERNEL))
     else:
         rows.append(_row("노트북 커널", ".venv 없음", AGAIN,
-                         "터미널에서 이 폴더로 와 uv sync 를 한 뒤 커널로 .venv 를 고릅니다. uv sync 는 %s의 03절, 커널 고르기는 %s에 있습니다."
+                         "터미널에서 이 폴더로 이동해 uv sync 를 실행합니다. 그다음 커널로 .venv 를 고릅니다. uv sync 방법은 %s의 03절에 있습니다. 커널을 고르는 방법은 %s에 있습니다."
                          % (DOC_GITHUB, DOC_KERNEL)))
     return rows
 
@@ -121,7 +120,7 @@ def _tool_rows():
         elif result[0] != 0:
             todo = "터미널에서 %s을 따라 해 봅니다." % check
             if name == "git":
-                todo += " Mac 에서는 터미널에 git --version 을 입력해 명령줄 도구 설치 창이 뜨면 설치를 끝내고 VS Code 를 다시 엽니다."
+                todo += " Mac에서는 터미널에 git --version을 입력합니다. 명령줄 도구 설치 창이 뜨면 설치를 마칩니다. 그다음 VS Code 를 다시 엽니다."
             rows.append(_row(name, "실행되지 않음", AGAIN, todo))
         else:
             version = _version(result[1])
@@ -184,7 +183,7 @@ def _answer_rows(names):
             rows.append(_row("Codex 로그인", "예", PASS))
         elif answer.lower() in NO:
             rows.append(_row("Codex 로그인", "아니요", AGAIN,
-                             "%s의 순서대로 로그인하고 첫 요청에 답을 받은 뒤, 칸을 예로 바꿔 그 적기 셀부터 다시 실행합니다." % DOC_CODEX))
+                             "%s의 순서대로 로그인하고 첫 요청에 답을 받습니다. 칸을 예로 바꾸고 그 적기 셀부터 다시 실행합니다." % DOC_CODEX))
         else:
             rows.append(_row("Codex 로그인", answer[:30], AGAIN, "예 또는 아니요 가운데 하나로 적습니다."))
 
@@ -198,10 +197,10 @@ def _answer_rows(names):
                              "%s의 05절에서 만든 내 저장소의 주소를 따옴표 사이에 붙여 넣고 그 적기 셀을 다시 실행합니다." % DOC_GITHUB))
         elif any(word in url for word in URL_PLACEHOLDERS):
             rows.append(_row("GitHub 저장소 주소", url[:80], AGAIN,
-                             "예시의 자리 글자가 그대로 있습니다. 브라우저 주소창에서 내 저장소 주소를 복사해 넣습니다."))
+                             "예시의 사용자이름이나 저장소이름이 그대로 있습니다. 브라우저 주소창에서 내 저장소 주소를 복사해 넣습니다."))
         elif not GITHUB_REPO.match(url):
             rows.append(_row("GitHub 저장소 주소", url[:80], AGAIN,
-                             "내 저장소 첫 화면의 주소를 그대로 붙여 넣습니다. 모양은 %s 이고, 저장소 만들기는 %s의 05절에 있습니다." % (shape, DOC_GITHUB)))
+                             "내 저장소 첫 화면의 주소를 그대로 붙여 넣습니다. 주소 모양은 %s 입니다. 저장소를 만드는 방법은 %s의 05절에 있습니다." % (shape, DOC_GITHUB)))
         else:
             rows.append(_row("GitHub 저장소 주소", url, PASS))
     return rows
@@ -280,7 +279,7 @@ def _guard(job):
 
 def _run(command):
     """명령을 실행해 (종료 코드, 출력 글)을 돌려줍니다. 명령을 찾지 못하면 None 을 돌려줍니다."""
-    path = shutil.which(command[0])  # Windows 에서는 uv.exe 처럼 .exe 가 붙은 파일도 찾습니다.
+    path = shutil.which(command[0])  # Windows 에서는 uv.exe 처럼 .exe가 붙은 파일도 찾습니다.
     if path is None:
         return None
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)  # Windows 에서 검은 창이 잠깐 뜨지 않게 합니다.
